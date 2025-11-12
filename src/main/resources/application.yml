@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: webflux
+
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/demo_db
+    username: demo_user
+    password: demo_pass
+
+  # JDBC datasource solely for Flyway (no pool needed)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/demo_db
+    username: demo_user
+    password: demo_pass
+
+  flyway:
+    enabled: true
+    # Migrations live under classpath:db/migration by default
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  # Disable schema.sql auto-init now that Flyway owns DDL
+  sql:
+    init:
+      mode: never
+
+logging:
+  level:
+    org.springframework.r2dbc: INFO
+    org.springframework.data.r2dbc: INFO
+    org.flywaydb: INFO
